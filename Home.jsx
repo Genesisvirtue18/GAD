@@ -146,7 +146,7 @@ function homeMarkup({ header, footer }) {
 
 
     <section class="dh-about reveal" id="about"><div class="wrap dh-about-grid">
-      <div class="dh-about-visual"><img src="/gad-doctors-home.png" alt="Dr. Parvinder Singh Arora and Dr. Simrandeep Kaur at GAD Clinics" loading="lazy"></div>
+      <div class="dh-about-visual"><img src="/dr.jpeg" alt="Dr. Parvinder Singh Arora and Dr. Simrandeep Kaur at GAD Clinics" loading="lazy"></div>
       <div class="dh-about-copy">
         <span class="eyebrow">ABOUT GAD CLINICS</span>
         <h2>Healing with expertise &amp; care.<br>Two specialties, <em>one unified focus.</em></h2>
