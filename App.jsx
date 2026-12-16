@@ -37,8 +37,12 @@ import "./styles.css";
 import "./redesign.css";
 import "./tailwind.css";
 import "./premium.css";
+import "./location-pages.css";
+import "./brand-logos.css";
 import Home from "./Home.jsx";
 import { treatmentContent } from "./treatment-content.js";
+import { locationPage, locationsHubPage } from "./location-pages.js";
+import { initWhatsAppPopup } from "./whatsapp-popup.js";
 
 const reactAttributeNames = {
   class: "className",
@@ -477,18 +481,19 @@ function header() {
         </span>
       </div>
     </div>
-    <header><div class="nav"><a class="brand-identity" href="/" aria-label="GAD Clinics home"><img class="brand-logo" src="/joint-replacement-logo.png" alt="GAD Clinics logo"><strong>GAD</strong><span>ADVANCED ORTHO GYNAE &amp;<br>INFERTILITY CLINICS</span></a><button class="mobile-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-navigation" aria-expanded="false"><span data-react-icon="menu"></span></button><nav class="links" id="site-navigation"><a href="/">Home</a><a href="/about/">About Us</a><div class="nav-dropdown treatments-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="treatments-mega-menu">Treatments <span data-react-icon="chevron-down" class="dropdown-chevron"></span></button><div class="dropdown-menu treatments-mega-menu" id="treatments-mega-menu"><div class="mega-specialties">${groups.map((group, index) => `<details class="mega-specialty mega-specialty-${index === 0 ? "ortho" : "ivf"}" open><summary class="mega-specialty-heading"><span class="eyebrow">${group.label}</span><span class="mega-doctor">${group.doctor.name}</span><span class="mega-designation">${group.doctor.title}</span></summary><a class="mega-doctor-profile" href="${group.doctorUrl}">Meet ${group.doctor.name} <span data-react-icon="arrow-out"></span></a><div class="mega-treatment-links">${group.slugs.map((k) => `<a href="${treatmentHref(k)}">${treatments[k][0]}<span data-react-icon="arrow-out"></span></a>`).join("")}</div><a class="mega-all-link" href="${group.landing}">View all ${index === 0 ? "Orthopaedic" : "IVF"} treatments <span data-react-icon="arrow-right"></span></a></details>`).join("")}</div><a class="mega-overview-link" href="/treatments/">Explore all treatments <span data-react-icon="arrow-out"></span></a></div></div><div class="nav-dropdown doctors-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="doctors-mega-menu">Our Doctors <span data-react-icon="chevron-down" class="dropdown-chevron"></span></button><div class="dropdown-menu doctors-mega-menu" id="doctors-mega-menu"><span class="eyebrow">MEET YOUR SPECIALISTS</span><div class="doctors-mega-grid"><a class="doctors-mega-card doctors-mega-card-ortho" href="/doctors/dr-parvinder-singh-arora/"><img src="/doctor1.png" alt=""><span><small>ORTHOPAEDICS</small><strong>Dr. Parvinder Singh Arora</strong><em>Joint replacement &amp; orthopaedic care</em><b>View profile <span data-react-icon="arrow-out"></span></b></span></a><a class="doctors-mega-card doctors-mega-card-ivf" href="/doctors/dr-simrandeep-kaur/"><img src="/dr-simrandeep-kaur.png" alt=""><span><small>IVF &amp; GYNAECOLOGY</small><strong>Dr. Simrandeep Kaur</strong><em>Fertility and women’s health</em><b>View profile <span data-react-icon="arrow-out"></span></b></span></a></div><a class="mega-overview-link" href="/doctors/">Meet the full team <span data-react-icon="arrow-out"></span></a></div></div><div class="nav-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="patient-resources-menu">Patient Resources <span data-react-icon="chevron-down" class="dropdown-chevron"></span></button><div class="dropdown-menu" id="patient-resources-menu"><a href="/reviews/">Patient reviews</a><a href="/gallery/">Gallery</a></div></div><a href="/contact/">Contact Us</a><a class="mobile-menu-booking btn btn-primary" href="/appointment/">Book Appointment <span data-react-icon="arrow-out"></span></a></nav><div class="nav-actions"><a class="btn btn-primary" href="/appointment/">Book Appointment <span data-react-icon="arrow-out"></span></a></div></div></header>`;
+    <header><div class="nav"><a class="brand-identity" href="/" aria-label="GAD Clinics home"><i class="brand-capsule"><img class="brand-mark" src="/joint-replacement-logo.png" alt="Joint Replacement Clinic" title="Joint Replacement Clinic — orthopaedics" width="250" height="242"><i class="brand-capsule-split" aria-hidden="true"></i><img class="brand-mark" src="/little-steps-ivf-logo.png" alt="Little Steps IVF" title="Little Steps IVF — fertility and women's health" width="337" height="303"></i><strong>GAD</strong><i class="brand-rule" aria-hidden="true"></i><small class="brand-descriptor"><span>Advanced Ortho Gynae</span><span>&amp; Infertility Clinics</span></small></a><button class="mobile-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-navigation" aria-expanded="false"><span data-react-icon="menu"></span></button><nav class="links" id="site-navigation"><a href="/">Home</a><a href="/about/">About Us</a><div class="nav-dropdown treatments-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="treatments-mega-menu">Treatments <span data-react-icon="chevron-down" class="dropdown-chevron"></span></button><div class="dropdown-menu treatments-mega-menu" id="treatments-mega-menu"><div class="mega-specialties">${groups.map((group, index) => `<details class="mega-specialty mega-specialty-${index === 0 ? "ortho" : "ivf"}" open><summary class="mega-specialty-heading"><span class="eyebrow">${group.label}</span><span class="mega-doctor">${group.doctor.name}</span><span class="mega-designation">${group.doctor.title}</span></summary><a class="mega-doctor-profile" href="${group.doctorUrl}">Meet ${group.doctor.name} <span data-react-icon="arrow-out"></span></a><div class="mega-treatment-links">${group.slugs.map((k) => `<a href="${treatmentHref(k)}">${treatments[k][0]}<span data-react-icon="arrow-out"></span></a>`).join("")}</div><a class="mega-all-link" href="${group.landing}">View all ${index === 0 ? "Orthopaedic" : "IVF"} treatments <span data-react-icon="arrow-right"></span></a></details>`).join("")}</div><a class="mega-overview-link" href="/treatments/">Explore all treatments <span data-react-icon="arrow-out"></span></a></div></div><div class="nav-dropdown doctors-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="doctors-mega-menu">Our Doctors <span data-react-icon="chevron-down" class="dropdown-chevron"></span></button><div class="dropdown-menu doctors-mega-menu" id="doctors-mega-menu"><span class="eyebrow">MEET YOUR SPECIALISTS</span><div class="doctors-mega-grid"><a class="doctors-mega-card doctors-mega-card-ortho" href="/doctors/dr-parvinder-singh-arora/"><img src="/doctor1.png" alt=""><span><small>ORTHOPAEDICS</small><strong>Dr. Parvinder Singh Arora</strong><em>Joint replacement &amp; orthopaedic care</em><b>View profile <span data-react-icon="arrow-out"></span></b></span></a><a class="doctors-mega-card doctors-mega-card-ivf" href="/doctors/dr-simrandeep-kaur/"><img src="/dr-simrandeep-kaur.png" alt=""><span><small>IVF &amp; GYNAECOLOGY</small><strong>Dr. Simrandeep Kaur</strong><em>Fertility and women’s health</em><b>View profile <span data-react-icon="arrow-out"></span></b></span></a></div><a class="mega-overview-link" href="/doctors/">Meet the full team <span data-react-icon="arrow-out"></span></a></div></div><div class="nav-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="patient-resources-menu">Patient Resources <span data-react-icon="chevron-down" class="dropdown-chevron"></span></button><div class="dropdown-menu" id="patient-resources-menu"><a href="/reviews/">Patient reviews</a><a href="/gallery/">Gallery</a></div></div><a href="/contact/">Contact Us</a><a class="mobile-menu-booking btn btn-primary" href="/appointment/">Book Appointment <span data-react-icon="arrow-out"></span></a></nav><div class="nav-actions"><a class="btn btn-primary" href="/appointment/">Book Appointment <span data-react-icon="arrow-out"></span></a></div></div></header>`;
 }
 function footer() {
   return `<footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <a class="brand-identity" href="/"><img class="brand-logo" src="/joint-replacement-logo.png" alt="GAD Clinics logo"><strong>GAD Clinics</strong></a>
+        <a class="brand-identity" href="/"><strong>GAD Clinics</strong></a>
+        <div class="footer-units"><span class="footer-units-label">Our specialist units</span><div class="brand-capsule brand-capsule-lg"><a href="/treatments/orthopaedics/" aria-label="Joint Replacement Clinic — orthopaedic treatments"><img src="/joint-replacement-logo.png" alt="Joint Replacement Clinic" width="250" height="242" loading="lazy"></a><i class="brand-capsule-split" aria-hidden="true"></i><a href="/treatments/ivf/" aria-label="Little Steps IVF — fertility and women's health treatments"><img src="/little-steps-ivf-logo.png" alt="Little Steps IVF" width="337" height="303" loading="lazy"></a></div></div>
         <p>Orthopedic, gynaecology and infertility care in Janakpuri and Rajouri Garden, Delhi.</p>
         <p class="footer-hours"><strong>Janakpuri clinic hours</strong><br>Mon–Sat 9 AM–9 PM<br>Sun 10 AM–1 PM</p>
         <p class="footer-hours"><strong>Rajouri Garden clinic hours</strong><br>11 AM–1 PM</p>
       </div>
-      <div><h4>Clinic</h4><a href="/about/">About us</a><a href="/doctors/">Our doctors</a><a href="/specialities/">Specialities</a><a href="/contact/">Contact us</a></div>
+      <div><h4>Clinic</h4><a href="/about/">About us</a><a href="/doctors/">Our doctors</a><a href="/specialities/">Specialities</a><a href="/locations/">Nearby locations</a><a href="/contact/">Contact us</a></div>
       <div><h4>Care</h4><a href="/treatments/">Treatments</a><a href="/reviews/">Patient reviews</a><a href="/appointment/">Appointments</a></div>
       <div class="footer-reach"><h4>Reach Us</h4>
         <a class="footer-reach-link" href="https://www.google.com/maps/search/?api=1&amp;query=C5A+321+A+Janak+Puri+New+Delhi" target="_blank" rel="noopener noreferrer"><span data-react-icon="location"></span><span>C5A 321 A, Janak Puri, New Delhi</span></a>
@@ -919,7 +924,12 @@ function doctorPage(d) {
   const aboutPortrait = d.tag === "ORTHOPEDICS" ? "/about-ortho-dr.png" : "/about-ivf-dr.png";
   return `${header()}<main><section class="profile-hero"><div class="wrap profile-layout"><div class="profile-summary"><a href="/doctors/" class="back"><span data-react-icon="arrow-left"></span> Back to our doctors</a><span class="eyebrow" style="color:${d.accent}">${d.tag}</span><h1>${d.name}</h1><p class="profile-degrees">${d.degrees}</p><p class="profile-title">${d.title}</p><div class="profile-facts"><span><span data-react-icon="medical"></span> &nbsp;${d.experience}</span><span><span data-react-icon="location"></span> &nbsp;Janak Puri, New Delhi</span><a href="tel:+919871189004"><span data-react-icon="phone"></span> &nbsp;+91 98711 89004</a><a href="mailto:prvndr4@gmail.com"><span data-react-icon="email"></span> &nbsp;prvndr4@gmail.com</a></div><a href="/contact/#appointment" class="btn" style="background:${d.accent}">Book an appointment <span data-react-icon="arrow-out"></span></a>${socials}</div><div class="profile-photo doctor-img ${d.photo}"><img src="${aboutPortrait}" alt="${d.name}" fetchpriority="high"></div></div></section><section class="profile-section"><div class="wrap profile-cols"><div class="profile-main"><article class="credential-box"><h3>About the Doctor</h3><p>${d.intro}</p>${list(d.highlights)}</article><article class="credential-box"><h3>Education & Training</h3><div class="education-list">${d.education.map(([degree, school]) => `<div><span class="education-icon"><span data-react-icon="school"></span></span><p><strong>${degree}</strong><br>${school}</p></div>`).join("")}</div></article></div><aside class="profile-side"><article class="credential-box specialization-box"><h3>Specializations</h3>${list(d.areas)}</article><article class="credential-box"><h3>${d.tag === "ORTHOPEDICS" ? "Achievements" : "Professional Memberships"}</h3>${list(d.achievements)}</article></aside></div><div class="wrap profile-cta"><a class="btn" href="/contact/#appointment">Book an appointment with ${d.name} <span data-react-icon="arrow-out"></span></a></div></section></main>${footer()}`;
 }
+const locationContext = { header, footer, treatments, treatmentHref, doctors };
+
 function App() {
+  const locationSlug = path.startsWith("/locations/")
+    ? path.split("/")[2]
+    : null;
   const specialitySlug = path.startsWith("/specialities/")
     ? path.split("/")[2]
     : null;
@@ -950,9 +960,13 @@ function App() {
                           ? galleryPage()
                           : path === "/reviews"
                             ? reviewsPage()
-                            : treatmentKey
-                              ? treatmentPage(treatmentKey)
-                              : "";
+                            : path === "/locations"
+                              ? locationsHubPage(locationContext)
+                              : locationSlug
+                                ? locationPage(locationSlug, locationContext)
+                                : treatmentKey
+                                  ? treatmentPage(treatmentKey)
+                                  : "";
 
   useEffect(() => {
     if (path === "/treatments/orthopedics") {
@@ -969,6 +983,8 @@ function App() {
       "home-page",
       !path && !profileKey && !treatmentKey,
     );
+
+    const disposeWhatsAppPopup = initWhatsAppPopup();
 
     const THEME_COLORS = { sapphire: "#366C9E", rose: "#B85C6E", neutral: "#F7F4EF" };
     const theme = path.startsWith("/specialities/orthopedics") || path.startsWith("/treatments/orthopaedics") || path.endsWith("dr-parvinder-singh-arora")
@@ -1379,6 +1395,7 @@ function App() {
     window.addEventListener("resize", onScroll, { passive: true });
     onScroll();
     return () => {
+      disposeWhatsAppPopup();
       mobileToggle?.removeEventListener("click", onMobileToggle);
       dropdownHandlers.forEach(({ button, handler }) =>
         button.removeEventListener("click", handler),

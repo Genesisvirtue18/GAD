@@ -1,0 +1,157 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   GAD CLINICS — Dual sub-brand logo capsule
+   The practice runs two named units: Joint Replacement Clinic
+   (orthopaedics) and Little Steps IVF (fertility). Both marks sit in a
+   rounded "capsule" in the nav and again, larger, in the footer.
+   The white capsule also keeps both logos legible on the dark footer,
+   where their purple and charcoal artwork would otherwise disappear.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Shared capsule ── */
+.brand-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  box-shadow: var(--shadow-sm);
+  flex: 0 0 auto;
+  font-style: normal;
+}
+.brand-capsule-split {
+  display: block;
+  flex: 0 0 1px;
+  width: 1px;
+  height: 24px;
+  background: var(--c-border);
+}
+.brand-capsule .brand-mark {
+  display: block;
+  height: 34px;
+  width: auto;
+  flex: 0 0 auto;
+}
+
+/* The nav capsule is an <i> so premium.css's `.brand-identity > span`
+   rules (which force display:block at mobile widths) never match it. */
+.brand-identity > .brand-capsule {
+  display: inline-flex;
+  font: inherit;
+  font-style: normal;
+  letter-spacing: normal;
+}
+
+/* ── Nav ── */
+header .brand-identity { gap: 13px; }
+header .brand-capsule { padding: 4px 12px; }
+header .brand-capsule:hover { box-shadow: var(--shadow-md); }
+
+/* ── Footer ── */
+.footer-units { margin-top: 24px; }
+.footer-units-label {
+  display: block;
+  font: 700 10px/1.4 var(--font-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .45);
+  margin-bottom: 12px;
+}
+.brand-capsule-lg {
+  gap: 18px;
+  padding: 12px 20px;
+  border-color: transparent;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+}
+.brand-capsule-lg a {
+  display: block;
+  line-height: 0;
+}
+.brand-capsule-lg img {
+  display: block;
+  height: 52px;
+  width: auto;
+  transition: transform .25s ease;
+}
+.brand-capsule-lg a:hover img { transform: scale(1.06); }
+.brand-capsule-lg .brand-capsule-split { height: 40px; }
+
+/* ── Responsive ── */
+@media (max-width: 950px) {
+  .brand-capsule .brand-mark { height: 30px; }
+  .brand-capsule { gap: 9px; padding: 4px 11px; }
+  .brand-capsule-split { height: 21px; }
+}
+@media (max-width: 700px) {
+  header .brand-identity { gap: 8px; }
+  header .brand-capsule { gap: 7px; padding: 3px 9px; }
+  header .brand-capsule .brand-mark { height: 26px; }
+  header .brand-capsule .brand-capsule-split { height: 18px; }
+  .brand-capsule-lg { gap: 14px; padding: 10px 16px; }
+  .brand-capsule-lg img { height: 44px; }
+  .brand-capsule-lg .brand-capsule-split { height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-capsule-lg a:hover img { transform: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Nav wordmark — "A2": GAD, a hairline rule, then the registered name on
+   two tracked lines. The darker first line gives the block a clear top
+   edge so it stops competing with the logo capsule beside it.
+   The descriptor is a <small> holding <span>s, so premium.css's
+   `.brand-identity > span` rules cannot reach it.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Matches premium.css's own selector pair, so it wins on cascade order
+   rather than on an escalating specificity fight. */
+body:not(.home-page) header .brand-identity > strong,
+body.home-page header .brand-identity > strong {
+  font: 600 23px/1 var(--font-display);
+  color: var(--c-text);
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.brand-rule {
+  display: block;
+  flex: 0 0 1px;
+  width: 1px;
+  height: 34px;
+  background: var(--c-border);
+}
+
+.brand-descriptor {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.brand-descriptor span {
+  display: block;
+  font: 600 9px/1.35 var(--font-ui);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--c-text);
+  white-space: nowrap;
+}
+.brand-descriptor span + span {
+  font-weight: 400;
+  color: var(--c-text-dim);
+}
+
+@media (max-width: 950px) {
+  .brand-rule { height: 30px; }
+  .brand-descriptor span { font-size: 8.5px; letter-spacing: .115em; }
+}
+@media (max-width: 700px) {
+  body:not(.home-page) header .brand-identity > strong,
+  body.home-page header .brand-identity > strong { font-size: 20px; }
+  .brand-rule { height: 26px; }
+  .brand-descriptor span { font-size: 8px; letter-spacing: .09em; }
+}
+/* Below 360px the capsule plus GAD is all that fits. */
+@media (max-width: 360px) {
+  .brand-rule,
+  .brand-descriptor { display: none; }
+}

@@ -1,4 +1,30 @@
+import {
+  locationAreas,
+  locationSchema,
+  locationSlugs,
+  locationsHubSchema,
+} from "../location-content.js";
+
+/* Nearby location pages — one clean URL per area, each with its own
+   title, description, canonical and LocalBusiness/FAQ structured data. */
+const locationRoutes = [
+  {
+    path: "locations",
+    title: "Our Clinic Locations in West Delhi | GAD Advanced Clinics",
+    description:
+      "GAD Advanced Clinics consults from Janakpuri and Rajouri Garden, serving Vikaspuri, Uttam Nagar, Tilak Nagar, Punjabi Bagh, Kirti Nagar and nearby West Delhi areas.",
+    schema: locationsHubSchema(),
+  },
+  ...locationSlugs.map((slug) => ({
+    path: `locations/${slug}`,
+    title: locationAreas[slug].title,
+    description: locationAreas[slug].description,
+    schema: locationSchema(slug),
+  })),
+];
+
 export const routePages = [
+  ...locationRoutes,
   {
     path: "about",
     title: "About GAD Clinics | Orthopedic, IVF & Women’s Health",
