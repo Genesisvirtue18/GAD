@@ -95,10 +95,10 @@ h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.0
 .profile-layout { grid-template-columns: 1fr .78fr; gap: 68px; }
 .profile-layout h1 { color: #302653; font-size: clamp(44px, 5.4vw, 66px); line-height: 1; letter-spacing: -.05em; }
 .profile-photo { border-radius: 14px 100px 14px 14px; box-shadow: var(--shadow); }
-.profile-photo.one { background-image: url('/doctor1.png'); background-position: center 18%; }
-.profile-photo.two { background-image: url('/dr-simrandeep-kaur.png'); background-position: center 18%; }
+.profile-photo.one { background-image: url('/doctor1.webp'); background-position: center 18%; }
+.profile-photo.two { background-image: url('/dr-simrandeep-kaur.webp'); background-position: center 18%; }
 .intro-art { display: block; overflow: hidden; background: #e9edf4; }
-.intro-art.combined-specialists { background-image: url('/specialists-combined.png'); background-size: cover; background-position: center; }
+.intro-art.combined-specialists { background-image: url('/specialists-combined.webp'); background-size: cover; background-position: center; }
 .intro-art.about-page-art { background-image: url('/about-clinic.webp'); background-size: cover; background-position: center; }
 .intro-art.about-page-art:after { display: none; }
 .intro-art:after { z-index: 1; pointer-events: none; }

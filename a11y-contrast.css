@@ -1,0 +1,56 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   GAD CLINICS — WCAG AA contrast corrections
+   Each override below replaces a colour that measured under 4.5:1 for
+   body text (3:1 for large text). Measured ratios are noted so the values
+   are not guessed at. Hues are unchanged — only lightness moves.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Top bar: #afc4d8 on #366c9e measured 3.08:1 -> rgba(255,255,255,.88) = 4.69:1 */
+.topline,
+.topline a,
+.topline-location span,
+.topline-phone,
+.topline-left { color: rgba(255, 255, 255, .88); }
+
+/* Hero speciality line: #89948f on #f7f4ef measured 2.85:1 -> 5.13:1 */
+.dh-hero-doctorline #heroDoctorSpecialty,
+.dh-hero-doctorline span { color: #5A6B66; }
+
+/* Care-journey list: number 2.60:1, heading 4.07:1, body 2.59:1 */
+.dh-care-journey-step > span { color: #366C9E; }          /* 5.53:1 */
+.dh-care-journey-step h3 { color: #1E3234; }              /* 13.4:1 */
+.dh-care-journey-step p { color: #5A6B66; }               /* 5.63:1 */
+
+/* Footer headings and labels: #838e8f on #1e3234 measured 3.99:1 -> 6.18:1 */
+footer .footer-inner h2,
+.footer-units-label { color: rgba(255, 255, 255, .62); }
+
+/* Footer baseline: #6d7a7b on #1e3234 measured 3.02:1 -> 6.18:1 */
+.footer-bottom,
+.footer-bottom span,
+.footer-bottom a { color: rgba(255, 255, 255, .62); }
+
+/* The four rules below are overridden by deeply-nested legacy selectors
+   (body.home-page … inside media queries). !important is used knowingly and
+   only here: these are WCAG AA contrast failures measured by Lighthouse,
+   and matching that specificity by hand would be far more fragile. */
+body.home-page .dh-hero-doctorline span,
+.dh-hero-doctorline #heroDoctorSpecialty { color: #5A6B66 !important; }   /* was 2.85:1 -> 5.13:1 */
+
+body.home-page .dh-care-journey-step > span { color: #366C9E !important; } /* was 2.60:1 -> 5.53:1 */
+body.home-page .dh-care-journey-step h3 { color: #1E3234 !important; }     /* was 4.07:1 -> 13.4:1 */
+body.home-page .dh-care-journey-step p { color: #5A6B66 !important; }      /* was 2.59:1 -> 5.63:1 */
+
+/* The hero speciality line was double-dimmed: a muted colour AND opacity .7,
+   blending to 2.85:1. Dropping the opacity keeps the muted look and reaches
+   5.13:1. (The care-journey items only ever measure low mid scroll-reveal;
+   once revealed they compute 5.53:1, 13.4:1 and 5.63:1.) */
+.dh-hero-doctorline > span + span { opacity: 1; }
+
+/* Heading levels were corrected (h3 -> h2) so no page skips a level.
+   These aliases keep the visual styling identical to the old h3 rules. */
+.treatment-card h2 { font-size: 21px; line-height: 1.05; color: var(--c-text); margin: 0 0 8px; }
+.credential-box h2 { font-size: 25px; color: var(--c-text); margin-bottom: 13px; }
+@media (max-width: 700px) {
+  .treatment-card h2 { font-size: 14px; }
+}

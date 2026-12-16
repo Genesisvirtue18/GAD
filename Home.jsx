@@ -19,7 +19,7 @@ function homeMarkup({ header, footer }) {
 
     <section class="dh-hero reveal">
       <div class="dh-hero-content">
-        <div class="dh-hero-pill" id="heroPill"><span class="dh-hero-pill-icon"><img id="heroTagLogo" src="/joint-replacement-logo.png" alt=""></span><span id="heroTag">ORTHOPEDIC CARE</span><span class="dh-hero-pill-sep"></span><span id="heroLocation">JANAKPURI &middot; RAJOURI&nbsp;GARDEN</span></div>
+        <div class="dh-hero-pill" id="heroPill"><span class="dh-hero-pill-icon"><img id="heroTagLogo" src="/joint-replacement-logo.png" alt="" width="250" height="242" loading="lazy" decoding="async"></span><span id="heroTag">ORTHOPEDIC CARE</span><span class="dh-hero-pill-sep"></span><span id="heroLocation">JANAKPURI &middot; RAJOURI&nbsp;GARDEN</span></div>
         <p class="dh-hero-doctorline"><span id="heroDoctorName">Dr. Parvinder Singh Arora</span><span id="heroDoctorSpecialty">Orthopaedics</span></p>
         <h1 id="heroTitle">Thoughtful care.<br>A stronger next step.</h1>
         <p class="dh-hero-desc" id="heroText">Orthopedic consultations for joint, bone and mobility concerns, with care guided by Dr. Parvinder Singh Arora.</p>
@@ -35,7 +35,7 @@ function homeMarkup({ header, footer }) {
         </div>
       </div>
       <div class="dh-hero-media-wrap">
-        <video id="heroVideo" class="dh-hero-media" autoplay muted loop playsinline poster="/orthopedic-hero-banner.png">
+        <video id="heroVideo" class="dh-hero-media" muted loop playsinline preload="none" poster="/orthopedic-hero-banner.webp" aria-hidden="true" tabindex="-1">
           <source id="heroVideoSource" src="/ortho.mp4" type="video/mp4">
         </video>
       </div>
@@ -77,7 +77,7 @@ function homeMarkup({ header, footer }) {
       <div class="dh-section-head dh-doctors-head"><div><span class="eyebrow">SENIOR LEADERSHIP</span><h2>Meet our expert team</h2><p>Dedicated specialists bringing years of clinical experience to Janakpuri and Dwarka.</p></div><a class="dh-link" href="/doctors/">Meet the full team <span data-react-icon="arrow-right"></span></a></div>
       <div class="dh-doctor-grid">
         <article class="dh-doctor-card reveal">
-          <img class="dh-doctor-portrait" src="/doctor1.png" alt="Dr. Parvinder Singh Arora" loading="lazy">
+          <img class="dh-doctor-portrait" src="/doctor1.webp" alt="Dr. Parvinder Singh Arora" loading="lazy" width="862" height="1006">
           <div class="dh-doctor-copy">
             <span class="eyebrow">ORTHOPAEDICS &amp; JOINT REPLACEMENT</span>
             <h3>Dr. Parvinder Singh Arora</h3>
@@ -87,7 +87,7 @@ function homeMarkup({ header, footer }) {
           </div>
         </article>
         <article class="dh-doctor-card dh-doctor-card-rose reveal">
-          <img class="dh-doctor-portrait" src="/dr-simrandeep-kaur.png" alt="Dr. Simrandeep Kaur" loading="lazy">
+          <img class="dh-doctor-portrait" src="/dr-simrandeep-kaur.webp" alt="Dr. Simrandeep Kaur" loading="lazy" width="1158" height="1162">
           <div class="dh-doctor-copy">
             <span class="eyebrow">IVF &amp; REPRODUCTIVE MEDICINE</span>
             <h3>Dr. Simrandeep Kaur</h3>
@@ -104,27 +104,27 @@ function homeMarkup({ header, footer }) {
       <div class="dh-section-head"><div><span class="eyebrow">OUR SERVICES</span><h2>Comprehensive care across<br>two crucial disciplines</h2><p>Expert treatment, advanced technology and personalised care — all under one roof.</p></div></div>
       <div class="dh-specialty-cards">
         <article class="dh-specialty-card reveal">
-          <div class="dh-specialty-card-head"><img src="/joint-replacement-logo.png" alt=""><span>ORTHOPAEDIC CARE</span></div>
-          <img class="dh-specialty-card-img" src="/service-orthopaedics.jpg" alt="Knee joint replacement implant" loading="lazy">
+          <div class="dh-specialty-card-head"><img src="/joint-replacement-logo.png" alt="" width="250" height="242" loading="lazy" decoding="async"><span>ORTHOPAEDIC CARE</span></div>
+          <img class="dh-specialty-card-img" src="/service-orthopaedics.jpg" alt="Knee joint replacement implant" loading="lazy" width="1083" height="1084">
           <div class="dh-specialty-card-body">
             <h3>Orthopaedics &amp; Joint Surgery</h3>
             <p>Led by Dr. Parvinder Singh Arora. Focused on joint care, mobility and orthopaedic treatment planning.</p>
             <ul><li>Joint Replacement</li><li>Sports Injury Treatment</li><li>Spine Care &amp; More</li></ul>
             <div class="dh-specialty-card-actions">
-              <a class="dh-pill-cta" href="/specialities/orthopedics/">Learn More <span data-react-icon="arrow-right"></span></a>
+              <a class="dh-pill-cta" href="/specialities/orthopedics/">Explore orthopaedic care <span data-react-icon="arrow-right"></span></a>
               <a class="dh-link" href="/doctors/dr-parvinder-singh-arora/">View Dr. Parvinder's profile</a>
             </div>
           </div>
         </article>
         <article class="dh-specialty-card dh-specialty-card-rose reveal">
-          <div class="dh-specialty-card-head"><img src="/little-steps-ivf-logo.png" alt=""><span>IVF &amp; WOMEN'S HEALTH</span></div>
-          <img class="dh-specialty-card-img" src="/service-ivf.jpg" alt="Newborn baby held gently in a parent's hands" loading="lazy">
+          <div class="dh-specialty-card-head"><img src="/little-steps-ivf-logo.png" alt="" width="337" height="303" loading="lazy" decoding="async"><span>IVF &amp; WOMEN'S HEALTH</span></div>
+          <img class="dh-specialty-card-img" src="/service-ivf.jpg" alt="Newborn baby held gently in a parent's hands" loading="lazy" width="935" height="1400">
           <div class="dh-specialty-card-body">
             <h3>IVF &amp; Women's Health</h3>
             <p>Led by Dr. Simrandeep Kaur. Fertility assessment, IVF consultations and women's health care.</p>
             <ul><li>IVF &amp; Fertility Care</li><li>Gynaecological Care</li><li>Pregnancy Care &amp; More</li></ul>
             <div class="dh-specialty-card-actions">
-              <a class="dh-pill-cta dh-pill-cta-rose" href="/specialities/ivf-gynaecology/">Learn More <span data-react-icon="arrow-right"></span></a>
+              <a class="dh-pill-cta dh-pill-cta-rose" href="/specialities/ivf-gynaecology/">Explore IVF and gynaecology <span data-react-icon="arrow-right"></span></a>
               <a class="dh-link" href="/doctors/dr-simrandeep-kaur/">View Dr. Simrandeep's profile</a>
             </div>
           </div>
@@ -146,7 +146,7 @@ function homeMarkup({ header, footer }) {
 
 
     <section class="dh-about reveal" id="about"><div class="wrap dh-about-grid">
-      <div class="dh-about-visual"><img src="/dr.jpeg" alt="Dr. Parvinder Singh Arora and Dr. Simrandeep Kaur at GAD Clinics" loading="lazy"></div>
+      <div class="dh-about-visual"><img src="/dr.jpeg" alt="Dr. Parvinder Singh Arora and Dr. Simrandeep Kaur at GAD Clinics" loading="lazy" width="1280" height="956"></div>
       <div class="dh-about-copy">
         <span class="eyebrow">ABOUT GAD CLINICS</span>
         <h2>Healing with expertise &amp; care.<br>Two specialties, <em>one unified focus.</em></h2>
@@ -206,7 +206,7 @@ function homeMarkup({ header, footer }) {
       <div class="dh-gallery-carousel" data-home-carousel role="region" aria-label="GAD Clinics photo gallery">
         <div class="dh-gallery-grid" data-home-carousel-track tabindex="0" aria-label="Clinic photos">
           <figure class="reveal"><img src="https://www.drkmh.com/blogs/wp-content/uploads/2021/04/Blog-39-FertilityFAQ.jpg" alt="Care at GAD Clinics" loading="lazy"><figcaption>Care for every step forward</figcaption></figure>
-          <figure class="reveal"><img src="/knee-assessment.png" alt="Orthopaedic consultation" loading="lazy"><figcaption>Orthopaedic consultations</figcaption></figure>
+          <figure class="reveal"><img src="/knee-assessment.webp" alt="Orthopaedic consultation" loading="lazy" width="1500" height="1000"><figcaption>Orthopaedic consultations</figcaption></figure>
           <figure class="reveal"><img src="https://lavanyafertility.com/wp-content/uploads/2026/06/best-fertility-hospital-in-tirupati-lavanya-fertility.webp" alt="Fertility specialist at GAD Clinics" loading="lazy"><figcaption>Fertility and women's health</figcaption></figure>
         </div>
         <div class="dh-carousel-dots" role="group" aria-label="Choose a clinic photo">

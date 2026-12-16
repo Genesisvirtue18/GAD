@@ -274,7 +274,7 @@ export const locationAreas = {
     pin: "110059",
     eyebrow: "NEAR UTTAM NAGAR, WEST DELHI",
     title:
-      "Joint Replacement and IVF Specialists Near Uttam Nagar | GAD Clinics",
+      "Joint Replacement & IVF Near Uttam Nagar | GAD Clinics",
     description:
       "Travelling from Uttam Nagar, Mohan Garden or Hastsal? GAD Advanced Clinics in Janakpuri offers orthopaedic, joint replacement, IVF and fertility consultations.",
     h1: "Joint, bone and fertility consultations close to Uttam Nagar",
@@ -337,7 +337,7 @@ export const locationAreas = {
     pin: "110018",
     eyebrow: "NEAR TILAK NAGAR, WEST DELHI",
     title:
-      "Orthopaedic and IVF Consultations Near Tilak Nagar | GAD Clinics",
+      "Orthopaedic & IVF Clinic Near Tilak Nagar | GAD Clinics",
     description:
       "GAD Advanced Clinics is a short drive from Tilak Nagar via Najafgarh Road, with orthopaedic, joint replacement, IVF and gynaecology consultations in Janakpuri.",
     h1: "Orthopaedic and IVF consultations a short drive from Tilak Nagar",
@@ -399,7 +399,7 @@ export const locationAreas = {
     pin: "110045",
     eyebrow: "NEAR MAHAVIR ENCLAVE, WEST DELHI",
     title:
-      "Bone, Joint and Fertility Care Near Mahavir Enclave | GAD Clinics",
+      "Bone, Joint & Fertility Care, Mahavir Enclave | GAD Clinics",
     description:
       "Mahavir Enclave and Sitapuri residents can reach GAD Advanced Clinics in Janakpuri via Pankha Road for orthopaedic, IVF and gynaecology consultations.",
     h1: "Bone, joint and fertility care near Mahavir Enclave",
@@ -522,7 +522,7 @@ export const locationAreas = {
     pin: "110059",
     eyebrow: "NEAR BINDAPUR, WEST DELHI",
     title:
-      "Knee, Hip and Fertility Consultations Near Bindapur | GAD Clinics",
+      "Knee, Hip & Fertility Care Near Bindapur | GAD Clinics",
     description:
       "Bindapur, Mohan Garden and Matiala residents can consult orthopaedic and IVF specialists at GAD Advanced Clinics, C5A Block, Janakpuri, West Delhi.",
     h1: "Orthopaedic and fertility consultations near Bindapur",
@@ -654,7 +654,7 @@ export const locationAreas = {
     clinic: "rajouri-garden",
     pin: "110027",
     eyebrow: "NEAR TAGORE GARDEN, WEST DELHI",
-    title: "Orthopaedic and Fertility Clinic Near Tagore Garden | GAD Clinics",
+    title: "Orthopaedic & Fertility Care, Tagore Garden | GAD Clinics",
     description:
       "Tagore Garden and Vishal Enclave residents can consult orthopaedic and IVF specialists at GAD Advanced Clinics, Block G, Rajouri Garden, one metro stop away.",
     h1: "Bone, joint and fertility care near Tagore Garden",
@@ -721,9 +721,9 @@ export const locationAreas = {
     clinic: "rajouri-garden",
     pin: "110026",
     eyebrow: "NEAR PUNJABI BAGH, WEST DELHI",
-    title: "Joint Replacement and IVF Specialists Near Punjabi Bagh | GAD Clinics",
+    title: "Joint Replacement & IVF, Punjabi Bagh | GAD Clinics",
     description:
-      "Punjabi Bagh residents can reach GAD Advanced Clinics at Block G, Rajouri Garden on the Pink Line for orthopaedic, joint replacement, IVF and gynaecology consultations.",
+      "Punjabi Bagh residents reach GAD Advanced Clinics at Block G, Rajouri Garden via the Pink Line for orthopaedic, joint replacement and IVF consultations.",
     h1: "Orthopaedic and IVF consultations near Punjabi Bagh",
     lede:
       "Punjabi Bagh West connects directly to Rajouri Garden on the Pink Line, with the clinic's Block G rooms close to the station.",
@@ -787,7 +787,7 @@ export const locationAreas = {
     clinic: "rajouri-garden",
     pin: "110027",
     eyebrow: "NEAR SUBHASH NAGAR, WEST DELHI",
-    title: "Orthopaedic and IVF Consultations Near Subhash Nagar | GAD Clinics",
+    title: "Orthopaedic & IVF Near Subhash Nagar | GAD Clinics",
     description:
       "Subhash Nagar sits between both GAD Advanced Clinics locations. Book orthopaedic, joint, IVF and gynaecology consultations at Rajouri Garden or Janakpuri.",
     h1: "Two clinic options within reach of Subhash Nagar",
@@ -849,7 +849,7 @@ export const locationAreas = {
     clinic: "rajouri-garden",
     pin: "110015",
     eyebrow: "NEAR RAMESH NAGAR, WEST DELHI",
-    title: "Bone, Joint and Fertility Clinic Near Ramesh Nagar | GAD Clinics",
+    title: "Bone, Joint & Fertility, Ramesh Nagar | GAD Clinics",
     description:
       "Ramesh Nagar and Mansarovar Garden residents can consult orthopaedic and IVF specialists at GAD Advanced Clinics, Block G, Rajouri Garden, New Delhi.",
     h1: "Orthopaedic and fertility consultations near Ramesh Nagar",
@@ -910,7 +910,7 @@ export const locationAreas = {
     clinic: "rajouri-garden",
     pin: "110015",
     eyebrow: "NEAR KIRTI NAGAR, WEST DELHI",
-    title: "Orthopaedic Surgeon and IVF Doctor Near Kirti Nagar | GAD Clinics",
+    title: "Orthopaedic & IVF Doctor Near Kirti Nagar | GAD Clinics",
     description:
       "Kirti Nagar and Moti Nagar residents can reach GAD Advanced Clinics at Block G, Rajouri Garden for orthopaedic, joint replacement, IVF and gynaecology consultations.",
     h1: "Specialist orthopaedic and IVF care near Kirti Nagar",

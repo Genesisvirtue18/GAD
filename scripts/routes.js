@@ -139,7 +139,7 @@ export const routePages = [
     return {
       path: `treatments/${ivf ? "ivf" : "orthopaedics"}/${slug}/janakpuri`,
       title: `${label} in Janakpuri | GAD Clinics`,
-      description: `${label} consultations with a specialist at GAD Clinics in Janakpuri, West Delhi. Learn about evaluation and care options.`,
+      description: `${label} consultations at GAD Clinics, Janakpuri, West Delhi. Learn what the assessment covers and which care options may apply.`,
     };
   }),
 ];

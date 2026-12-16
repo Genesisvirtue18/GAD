@@ -155,3 +155,13 @@ body.home-page header .brand-identity > strong {
   .brand-rule,
   .brand-descriptor { display: none; }
 }
+
+/* Footer column headings are <h2> for a valid heading order; they keep the
+   small uppercase label styling the old <h4> had. */
+footer .footer-inner h2 {
+  font: 600 12px/1 var(--font-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .45);
+  margin: 0 0 20px;
+}
