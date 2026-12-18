@@ -2201,7 +2201,7 @@ video.dh-hero-media { min-height: 100%; }
   padding: 16px 24px;
   border-bottom: 1px solid var(--c-border);
 }
-.dh-specialty-card-head img { width: 32px; height: 32px; border-radius: 50%; }
+.dh-specialty-card-head img { width: auto; height: 32px; max-width: 96px; object-fit: contain; }
 .dh-specialty-card-head span {
   font: 600 12px/1 var(--font-ui);
   letter-spacing: .1em;
@@ -3020,10 +3020,10 @@ body:not(.home-page) .topline-right { gap: 20px; white-space: nowrap; }
 body:not(.home-page) header .nav {
   width: 100%;
   max-width: none;
-  min-height: 78px;
+  min-height: 68px;
   height: auto;
   margin-top: 0;
-  padding: 12px clamp(24px, 3.5vw, 64px);
+  padding: 6px clamp(24px, 3.5vw, 64px);
   gap: clamp(12px, 1.4vw, 24px);
   border: 0;
   border-radius: 0;

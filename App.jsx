@@ -40,6 +40,8 @@ import "./premium.css";
 import "./location-pages.css";
 import "./brand-logos.css";
 import "./a11y-contrast.css";
+import "./hero-cinematic.css";
+import "./doctor-hero.css";
 import Home from "./Home.jsx";
 import { treatmentContent } from "./treatment-content.js";
 import { locationPage, locationsHubPage } from "./location-pages.js";
@@ -483,14 +485,14 @@ function header() {
         </span>
       </div>
     </div>
-    <header><div class="nav"><a class="brand-identity" href="/"><i class="brand-capsule"><img class="brand-mark" src="/joint-replacement-logo.png" alt="Joint Replacement Clinic" title="Joint Replacement Clinic — orthopaedics" width="250" height="242" loading="lazy" decoding="async"><i class="brand-capsule-split" aria-hidden="true"></i><img class="brand-mark" src="/little-steps-ivf-logo.png" alt="Little Steps IVF" title="Little Steps IVF — fertility and women's health" width="337" height="303" loading="lazy" decoding="async"></i><strong>GAD</strong><i class="brand-rule" aria-hidden="true"></i><small class="brand-descriptor"><span>Advanced Ortho Gynae</span><span>&amp; Infertility Clinics</span></small></a><button class="mobile-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-navigation" aria-expanded="false"><span data-react-icon="menu"></span></button><nav class="links" id="site-navigation"><a href="/">Home</a><a href="/about/">About Us</a><div class="nav-dropdown treatments-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="treatments-mega-menu">Treatments <span data-react-icon="chevron-down" class="dropdown-chevron"></span></button><div class="dropdown-menu treatments-mega-menu" id="treatments-mega-menu"><div class="mega-specialties">${groups.map((group, index) => `<details class="mega-specialty mega-specialty-${index === 0 ? "ortho" : "ivf"}" open><summary class="mega-specialty-heading"><span class="eyebrow">${group.label}</span><span class="mega-doctor">${group.doctor.name}</span><span class="mega-designation">${group.doctor.title}</span></summary><a class="mega-doctor-profile" href="${group.doctorUrl}">Meet ${group.doctor.name} <span data-react-icon="arrow-out"></span></a><div class="mega-treatment-links">${group.slugs.map((k) => `<a href="${treatmentHref(k)}">${treatments[k][0]}<span data-react-icon="arrow-out"></span></a>`).join("")}</div><a class="mega-all-link" href="${group.landing}">View all ${index === 0 ? "Orthopaedic" : "IVF"} treatments <span data-react-icon="arrow-right"></span></a></details>`).join("")}</div><a class="mega-overview-link" href="/treatments/">Explore all treatments <span data-react-icon="arrow-out"></span></a></div></div><div class="nav-dropdown doctors-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="doctors-mega-menu">Our Doctors <span data-react-icon="chevron-down" class="dropdown-chevron"></span></button><div class="dropdown-menu doctors-mega-menu" id="doctors-mega-menu"><span class="eyebrow">MEET YOUR SPECIALISTS</span><div class="doctors-mega-grid"><a class="doctors-mega-card doctors-mega-card-ortho" href="/doctors/dr-parvinder-singh-arora/"><img src="/doctor1.webp" alt="" width="862" height="1006" loading="lazy" decoding="async"><span><small>ORTHOPAEDICS</small><strong>Dr. Parvinder Singh Arora</strong><em>Joint replacement &amp; orthopaedic care</em><b>View profile <span data-react-icon="arrow-out"></span></b></span></a><a class="doctors-mega-card doctors-mega-card-ivf" href="/doctors/dr-simrandeep-kaur/"><img src="/dr-simrandeep-kaur.webp" alt="" width="1158" height="1162" loading="lazy" decoding="async"><span><small>IVF &amp; GYNAECOLOGY</small><strong>Dr. Simrandeep Kaur</strong><em>Fertility and women’s health</em><b>View profile <span data-react-icon="arrow-out"></span></b></span></a></div><a class="mega-overview-link" href="/doctors/">Meet the full team <span data-react-icon="arrow-out"></span></a></div></div><div class="nav-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="patient-resources-menu">Patient Resources <span data-react-icon="chevron-down" class="dropdown-chevron"></span></button><div class="dropdown-menu" id="patient-resources-menu"><a href="/reviews/">Patient reviews</a><a href="/gallery/">Gallery</a></div></div><a href="/contact/">Contact Us</a><a class="mobile-menu-booking btn btn-primary" href="/appointment/">Book Appointment <span data-react-icon="arrow-out"></span></a></nav><div class="nav-actions"><a class="btn btn-primary" href="/appointment/">Book Appointment <span data-react-icon="arrow-out"></span></a></div></div></header>`;
+    <header><div class="nav"><a class="brand-identity" href="/"><i class="brand-capsule"><img class="brand-mark" src="/joint-replacement-logo.png" alt="Joint Replacement Clinic" title="Joint Replacement Clinic — orthopaedics" width="250" height="242" loading="lazy" decoding="async"><i class="brand-capsule-split" aria-hidden="true"></i><img class="brand-mark" src="/LittleSteps%20IVF%20Logo.png" alt="Little Steps IVF" title="Little Steps IVF — fertility and women's health" width="2048" height="768" loading="lazy" decoding="async"></i><strong>GAD</strong><i class="brand-rule" aria-hidden="true"></i><small class="brand-descriptor"><span>Advanced Ortho Gynae</span><span>&amp; Infertility Clinics</span></small></a><button class="mobile-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-navigation" aria-expanded="false"><span data-react-icon="menu"></span></button><nav class="links" id="site-navigation"><a href="/">Home</a><a href="/about/">About Us</a><div class="nav-dropdown treatments-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="treatments-mega-menu">Treatments <span data-react-icon="chevron-down" class="dropdown-chevron"></span></button><div class="dropdown-menu treatments-mega-menu" id="treatments-mega-menu"><div class="mega-specialties">${groups.map((group, index) => `<details class="mega-specialty mega-specialty-${index === 0 ? "ortho" : "ivf"}" open><summary class="mega-specialty-heading"><span class="eyebrow">${group.label}</span><span class="mega-doctor">${group.doctor.name}</span><span class="mega-designation">${group.doctor.title}</span></summary><a class="mega-doctor-profile" href="${group.doctorUrl}">Meet ${group.doctor.name} <span data-react-icon="arrow-out"></span></a><div class="mega-treatment-links">${group.slugs.map((k) => `<a href="${treatmentHref(k)}">${treatments[k][0]}<span data-react-icon="arrow-out"></span></a>`).join("")}</div><a class="mega-all-link" href="${group.landing}">View all ${index === 0 ? "Orthopaedic" : "IVF"} treatments <span data-react-icon="arrow-right"></span></a></details>`).join("")}</div><a class="mega-overview-link" href="/treatments/">Explore all treatments <span data-react-icon="arrow-out"></span></a></div></div><div class="nav-dropdown doctors-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="doctors-mega-menu">Our Doctors <span data-react-icon="chevron-down" class="dropdown-chevron"></span></button><div class="dropdown-menu doctors-mega-menu" id="doctors-mega-menu"><span class="eyebrow">MEET YOUR SPECIALISTS</span><div class="doctors-mega-grid"><a class="doctors-mega-card doctors-mega-card-ortho" href="/doctors/dr-parvinder-singh-arora/"><img src="/doctor1.webp" alt="" width="862" height="1006" loading="lazy" decoding="async"><span><small>ORTHOPAEDICS</small><strong>Dr. Parvinder Singh Arora</strong><em>Joint replacement &amp; orthopaedic care</em><b>View profile <span data-react-icon="arrow-out"></span></b></span></a><a class="doctors-mega-card doctors-mega-card-ivf" href="/doctors/dr-simrandeep-kaur/"><img src="/dr-simrandeep-kaur.webp" alt="" width="1158" height="1162" loading="lazy" decoding="async"><span><small>IVF &amp; GYNAECOLOGY</small><strong>Dr. Simrandeep Kaur</strong><em>Fertility and women’s health</em><b>View profile <span data-react-icon="arrow-out"></span></b></span></a></div><a class="mega-overview-link" href="/doctors/">Meet the full team <span data-react-icon="arrow-out"></span></a></div></div><div class="nav-dropdown"><button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="patient-resources-menu">Patient Resources <span data-react-icon="chevron-down" class="dropdown-chevron"></span></button><div class="dropdown-menu" id="patient-resources-menu"><a href="/reviews/">Patient reviews</a><a href="/gallery/">Gallery</a></div></div><a href="/contact/">Contact Us</a><a class="mobile-menu-booking btn btn-primary" href="/appointment/">Book Appointment <span data-react-icon="arrow-out"></span></a></nav><div class="nav-actions"><a class="btn btn-primary" href="/appointment/">Book Appointment <span data-react-icon="arrow-out"></span></a></div></div></header>`;
 }
 function footer() {
   return `<footer>
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="brand-identity" href="/"><strong>GAD Clinics</strong></a>
-        <div class="footer-units"><span class="footer-units-label">Our specialist units</span><div class="brand-capsule brand-capsule-lg"><a href="/treatments/orthopaedics/" aria-label="Joint Replacement Clinic — orthopaedic treatments"><img src="/joint-replacement-logo.png" alt="Joint Replacement Clinic" width="250" height="242" loading="lazy"></a><i class="brand-capsule-split" aria-hidden="true"></i><a href="/treatments/ivf/" aria-label="Little Steps IVF — fertility and women's health treatments"><img src="/little-steps-ivf-logo.png" alt="Little Steps IVF" width="337" height="303" loading="lazy"></a></div></div>
+        <div class="footer-units"><span class="footer-units-label">Our specialist units</span><div class="brand-capsule brand-capsule-lg"><a href="/treatments/orthopaedics/" aria-label="Joint Replacement Clinic — orthopaedic treatments"><img src="/joint-replacement-logo.png" alt="Joint Replacement Clinic" width="250" height="242" loading="lazy"></a><i class="brand-capsule-split" aria-hidden="true"></i><a href="/treatments/ivf/" aria-label="Little Steps IVF — fertility and women's health treatments"><img src="/LittleSteps%20IVF%20Logo.png" alt="Little Steps IVF" width="2048" height="768" loading="lazy"></a></div></div>
         <p>Orthopedic, gynaecology and infertility care in Janakpuri and Rajouri Garden, Delhi.</p>
         <p class="footer-hours"><strong>Janakpuri clinic hours</strong><br>Mon–Sat 9 AM–9 PM<br>Sun 10 AM–1 PM</p>
         <p class="footer-hours"><strong>Rajouri Garden clinic hours</strong><br>11 AM–1 PM</p>
@@ -1091,32 +1093,42 @@ function App() {
     const slides = [
       {
         tag: "ORTHOPEDIC CARE",
-        title: "Thoughtful care. A stronger next step.",
+        titleLead: "Thoughtful care.",
+        titleAccent: "A stronger next step.",
         text: "Orthopedic consultations for joint, bone and mobility concerns, with care guided by Dr. Parvinder Singh Arora.",
         cta: "Book an appointment",
         logo: "/joint-replacement-logo.png",
         doctor: "Dr. Parvinder Singh Arora",
         specialty: "Orthopedics",
-        location: "JANAKPURI · RAJOURI\u00a0GARDEN",
+        location: "Janakpuri · Rajouri\u00a0Garden",
         theme: "orthopedics",
-        video: "/ortho.mp4",
-        poster: "/orthopedic-hero-banner.webp",
+        video: "/ortho-hero.mp4",
+        videoMobile: "/ortho-hero-mobile.mp4",
+        poster: "/ortho-hero-frame0.webp",
       },
       {
         tag: "IVF & GYNAECOLOGY",
-        title: "Care for every step of your fertility journey.",
+        titleLead: "Care for every step",
+        titleAccent: "of your fertility journey.",
         text: "Fertility, pregnancy and women’s health consultations with Dr. Simrandeep Kaur.",
         cta: "Book an appointment",
-        logo: "/little-steps-ivf-logo.png",
+        logo: "/LittleSteps%20IVF%20Logo.png",
         doctor: "Dr. Simrandeep Kaur",
         specialty: "IVF & Gynaecology",
-        location: "JANAKPURI · RAJOURI\u00a0GARDEN",
+        location: "Janakpuri · Rajouri\u00a0Garden",
         theme: "ivf",
-        video: "/Hero-Video.mp4",
-        poster: "/ivf-hero-banner.webp",
+        video: "/ivf-hero.mp4",
+        videoMobile: "/ivf-hero-mobile.mp4",
+        poster: "/ivf-hero-frame0.webp",
       },
     ];
+    /* Phones get a 960x540 encode (~0.3 Mbps) via the <source media> in the
+       markup; desktop keeps the full-size clip. The desktop ortho clip is
+       1.8 Mbps, and on a throttled phone its first frame — the hero's LCP
+       element now that the poster is gone — did not paint until ~5.5s. */
     let activeSlide = 0;
+    /* Late-bound: setSlide is defined before the stall timer below. */
+    let armSlideStall = () => {};
     const mobileHeroQuery = window.matchMedia("(max-width: 760px)");
     const visibleSlideCount = () => slides.length;
     const setSlide = (n) => {
@@ -1125,7 +1137,10 @@ function App() {
       activeSlide = (n + count) % count;
       const slide = slides[activeSlide];
       document.getElementById("heroTag").textContent = slide.tag;
-      document.getElementById("heroTitle").textContent = slide.title;
+      const titleLead = document.getElementById("heroTitleLead");
+      const titleAccent = document.getElementById("heroTitleAccent");
+      if (titleLead) titleLead.textContent = slide.titleLead;
+      if (titleAccent) titleAccent.textContent = slide.titleAccent;
       document.getElementById("heroText").textContent = slide.text;
       document.getElementById("heroLocation").textContent = slide.location;
       document.getElementById("heroCtaLabel").textContent = slide.cta;
@@ -1134,13 +1149,21 @@ function App() {
       const heroVideo = document.getElementById("heroVideo");
       const heroVideoSource = document.getElementById("heroVideoSource");
       if (heroVideo && heroVideoSource) {
+        /* The poster is frame 0 of this slide's own clip, so it paints
+           instantly and the video then continues from the identical image —
+           there is no visible still-to-video swap. It also keeps the <video>
+           element's LCP on that first paint instead of on however long the
+           footage takes to arrive. */
         heroVideo.poster = slide.poster;
+        /* Both <source> elements are kept in step; the browser re-runs the
+           media query on load() and picks the one that fits the viewport. */
+        const mobileSource = document.getElementById("heroVideoSourceMobile");
         if (heroVideoSource.getAttribute("src") !== slide.video) {
           heroVideoSource.src = slide.video;
-          /* Only fetch once the page has settled — see startHeroVideo below. */
+          if (mobileSource) mobileSource.src = slide.videoMobile || slide.video;
           if (heroVideo.dataset.ready === "true") {
             heroVideo.load();
-            heroVideo.play().catch(() => {});
+            heroVideo.play().catch(() => armSlideStall());
           }
         }
       }
@@ -1165,6 +1188,11 @@ function App() {
 
     /* Kick the decorative hero video off after load so its bytes never
        compete with the bundle and the LCP paint. */
+    /* Phones play the footage too, but it is fetched only once the page has
+       settled: started eagerly it saturates a mobile connection and starves
+       the 29KB poster, which is the hero's LCP element. Because the poster is
+       frame 0 of this very clip, the handover is invisible either way.
+       armSlideStall covers a blocked or failed autoplay. */
     let heroVideoTimer = 0;
     const startHeroVideo = () => {
       const video = document.getElementById("heroVideo");
@@ -1172,10 +1200,15 @@ function App() {
       video.dataset.ready = "true";
       video.preload = "auto";
       video.load();
-      video.play().catch(() => {});
+      video.play().catch(() => armSlideStall());
     };
+    /* 2.5s, measured rather than guessed: the footage is what limits Largest
+       Contentful Paint, and any earlier start drags LCP from 1.67s to ~4.2s
+       on both phone and desktop. The poster is frame 0 of the clip, so the
+       wait shows the right image the whole time and the motion simply
+       begins — nothing visibly swaps. */
     const queueHeroVideo = () => {
-      heroVideoTimer = window.setTimeout(startHeroVideo, 1200);
+      heroVideoTimer = window.setTimeout(startHeroVideo, 2500);
     };
     if (document.getElementById("heroVideo")) {
       if (document.readyState === "complete") queueHeroVideo();
@@ -1199,10 +1232,30 @@ function App() {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const carouselTimer =
-      document.getElementById("heroTitle") && !reducedMotion
-        ? window.setInterval(() => setSlide(activeSlide + 1), 7000)
-        : null;
+    const heroEl = document.getElementById("heroVideo");
+    const canAutoAdvance = Boolean(document.getElementById("heroTitle")) && !reducedMotion;
+    let stallTimer = 0;
+    const clearStall = () => {
+      if (stallTimer) window.clearTimeout(stallTimer);
+      stallTimer = 0;
+    };
+    /* Only used when the video is not actually playing. */
+    const armStall = (ms) => {
+      clearStall();
+      if (canAutoAdvance) stallTimer = window.setTimeout(() => setSlide(activeSlide + 1), ms);
+    };
+    const onHeroEnded = () => {
+      clearStall();
+      if (canAutoAdvance) setSlide(activeSlide + 1);
+    };
+    const onHeroPlaying = clearStall;
+    armSlideStall = () => armStall(7000);
+    /* With reduced motion the carousel does not auto-advance, so the clip
+       loops rather than freezing on its last frame. */
+    if (heroEl && !canAutoAdvance) heroEl.loop = true;
+    heroEl?.addEventListener("ended", onHeroEnded);
+    heroEl?.addEventListener("playing", onHeroPlaying);
+    heroEl?.addEventListener("error", () => armStall(7000));
 
     const treatmentFilterButtons = Array.from(
       document.querySelectorAll("[data-treatment-filter]"),
@@ -1447,8 +1500,10 @@ function App() {
       galleryFilterHandlers.forEach(({ button, handler }) =>
         button.removeEventListener("click", handler),
       );
-      if (carouselTimer !== null) window.clearInterval(carouselTimer);
       window.clearTimeout(heroVideoTimer);
+      clearStall();
+      heroEl?.removeEventListener("ended", onHeroEnded);
+      heroEl?.removeEventListener("playing", onHeroPlaying);
       window.removeEventListener("load", queueHeroVideo);
       form?.removeEventListener("submit", onSubmit);
       document.removeEventListener("click", onGalleryClick);

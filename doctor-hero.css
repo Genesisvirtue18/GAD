@@ -1,0 +1,80 @@
+/* ──────────────────────────────────────────────────────────────────────
+   DOCTOR PROFILE HERO — portrait placement
+   ──────────────────────────────────────────────────────────────────────
+   Both portraits are cutouts whose figure runs off the edge of the source
+   file: about-ortho-dr.webp is cropped at the bottom, about-ivf-dr.webp at
+   the bottom AND the right. Centring them inside the band left those crop
+   lines hanging in open space, which is why the doctors read as floating.
+
+   The portrait is now pinned to the bottom-right corner of the band itself,
+   so each crop lands on an edge of the band and reads as a deliberate bleed
+   rather than a clipped photo. It is pinned to .profile-hero rather than
+   offset from .wrap, because .wrap's width and gutter are redefined in
+   several stylesheets and any formula derived from them drifts.
+   ────────────────────────────────────────────────────────────────────── */
+
+.profile-hero {
+  --portrait-h: clamp(372px, 42vw, 512px);
+  position: relative;
+  overflow: hidden;
+  /* Tight top padding and no bottom padding: the headroom above the figure
+     is spent on the figure itself, so it grows without the band growing. */
+  padding-block: clamp(10px, 1.2vw, 16px) 0;
+}
+
+.profile-layout {
+  align-items: end;
+}
+
+/* The copy keeps its own breathing room now that the band's bottom padding
+   is gone. */
+.profile-summary {
+  align-self: center;
+  padding-block: clamp(20px, 3vw, 40px) clamp(30px, 4vw, 52px);
+}
+
+/* Stays in the grid as a spacer so the copy never runs under the figure;
+   the image itself is lifted out of flow below. Needs two classes to beat
+   styles.css's `.profile-photo.doctor-img { min-height: 420px }`, which
+   otherwise holds the box open and strands the figure below the copy. */
+.profile-hero .profile-photo {
+  display: block;
+  height: var(--portrait-h);
+  min-height: var(--portrait-h);
+  overflow: visible;
+  background: none;
+}
+
+.profile-photo img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: var(--portrait-h);
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: right bottom;
+  border-radius: 0;
+}
+
+@media (max-width: 980px) {
+  /* Single column: the portrait's spacer becomes the last row, so the pinned
+     figure still lands on the band's bottom edge. styles.css pulls it above
+     the copy at 700px, which would leave it floating mid-page again. */
+  .profile-layout > .profile-photo { order: 2; }
+  .profile-hero { --portrait-h: clamp(352px, 54vw, 452px); }
+  .profile-summary {
+    align-self: start;
+    padding-bottom: clamp(18px, 3.5vw, 28px);
+  }
+}
+
+@media (max-width: 700px) {
+  .profile-hero { --portrait-h: clamp(330px, 88vw, 410px); }
+}
+
+/* The band below the hero carried a full section's worth of top padding,
+   which left a wide empty strip under the portrait. */
+.profile-section {
+  padding-top: clamp(26px, 3.2vw, 44px);
+}

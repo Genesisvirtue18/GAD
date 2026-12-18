@@ -46,6 +46,7 @@
 /* ── Nav ── */
 header .brand-identity { gap: 13px; }
 header .brand-capsule { padding: 4px 12px; }
+header .brand-capsule .brand-mark:first-child { height: 40px; }
 header .brand-capsule:hover { box-shadow: var(--shadow-md); }
 
 /* ── Footer ── */
@@ -80,6 +81,7 @@ header .brand-capsule:hover { box-shadow: var(--shadow-md); }
 /* ── Responsive ── */
 @media (max-width: 950px) {
   .brand-capsule .brand-mark { height: 30px; }
+  header .brand-capsule .brand-mark:first-child { height: 36px; }
   .brand-capsule { gap: 9px; padding: 4px 11px; }
   .brand-capsule-split { height: 21px; }
 }
@@ -87,6 +89,7 @@ header .brand-capsule:hover { box-shadow: var(--shadow-md); }
   header .brand-identity { gap: 8px; }
   header .brand-capsule { gap: 7px; padding: 3px 9px; }
   header .brand-capsule .brand-mark { height: 26px; }
+  header .brand-capsule .brand-mark:first-child { height: 30px; }
   header .brand-capsule .brand-capsule-split { height: 18px; }
   .brand-capsule-lg { gap: 14px; padding: 10px 16px; }
   .brand-capsule-lg img { height: 44px; }

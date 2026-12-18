@@ -1,0 +1,372 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   GAD CLINICS — cinematic homepage hero
+   Full-bleed background video with the copy laid over it, replacing the
+   old split "copy left / video card right" layout. Only the hero and the
+   header's vertical rhythm change here; the top bar and nav contents,
+   colours and typography are untouched.
+   Selectors mirror premium.css's own `body.home-page …` pattern so they
+   win on cascade order rather than on an escalating specificity fight.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Tighter header ──────────────────────────────────────────────────── */
+.topline { padding-block: 6px; min-height: 28px; }
+header .nav,
+body.home-page .nav,
+body.home-page header .nav,
+body:not(.home-page) header .nav {
+  min-height: 0;
+  padding-block: 8px;
+}
+
+/* ── Hero shell ──────────────────────────────────────────────────────── */
+body.home-page .dh-hero-cinematic,
+.dh-hero-cinematic {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: min(560px, calc(100svh - 96px));
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  border-radius: 0;
+  background: #16262a;
+}
+
+/* ── Background video + wash ─────────────────────────────────────────── */
+.dh-hero-cinematic .dh-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+body.home-page .dh-hero-cinematic .dh-hero-media,
+.dh-hero-cinematic .dh-hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 0;
+  display: block;
+}
+/* Tinted wash on the left only, carrying the active speciality's colour —
+   light blue for orthopaedics, light rose for IVF. It clears completely by
+   ~72% across, so the right-hand side of the footage is untouched.
+   Tints measured against the hero text: 10.6:1 for the headline ink and
+   5.5:1 for the body copy, both clear of WCAG AA. */
+.dh-hero-cinematic { --hero-tint: 216 230 243; }           /* light blue  */
+.dh-hero-cinematic[data-slide="ivf"] { --hero-tint: 246 222 228; }  /* light rose */
+
+.dh-hero-cinematic .dh-hero-scrim {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background:
+    /* soft lift behind the slide controls, bottom-left only */
+    radial-gradient(120% 85% at 0% 100%,
+      rgb(var(--hero-tint) / .52) 0%,
+      rgb(var(--hero-tint) / 0) 60%),
+    linear-gradient(100deg,
+      rgb(var(--hero-tint) / .97) 0%,
+      rgb(var(--hero-tint) / .94) 26%,
+      rgb(var(--hero-tint) / .80) 44%,
+      rgb(var(--hero-tint) / .40) 60%,
+      rgb(var(--hero-tint) / 0) 72%);
+}
+
+/* ── Layout ──────────────────────────────────────────────────────────── */
+.dh-hero-cinematic .dh-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: min(var(--wrap), calc(100% - clamp(32px, 6vw, 96px)));
+  min-height: inherit;
+  margin: 0 auto;
+}
+body.home-page .dh-hero-cinematic .dh-hero-content,
+.dh-hero-cinematic .dh-hero-content {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  margin: 0;
+  padding: clamp(40px, 5vw, 60px) 0 clamp(88px, 8vw, 104px);
+}
+
+/* ── Copy ────────────────────────────────────────────────────────────── */
+.dh-hero-cinematic .dh-hero-pill { margin-bottom: clamp(18px, 2.2vw, 26px); }
+.dh-hero-cinematic .dh-hero-pill-sep { display: none; }
+
+body.home-page .dh-hero-cinematic h1,
+.dh-hero-cinematic h1 {
+  max-width: 760px;
+  margin: 0 0 clamp(16px, 2vw, 24px);
+  font-size: clamp(34px, 3.8vw, 50px);
+  line-height: 1.02;
+  letter-spacing: -.03em;
+  color: var(--c-text);
+}
+.dh-hero-cinematic .dh-hero-title-lead,
+.dh-hero-cinematic .dh-hero-title-accent { display: block; }
+/* Second line picks up the active speciality's accent. */
+.dh-hero-cinematic .dh-hero-title-accent { color: var(--c-accent); }
+.dh-hero-cinematic[data-slide="ivf"] .dh-hero-title-accent { color: var(--c-accent-rose); }
+
+body.home-page .dh-hero-cinematic .dh-hero-desc,
+.dh-hero-cinematic .dh-hero-desc {
+  max-width: 46ch;
+  margin: 0 0 clamp(22px, 2.4vw, 28px);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.65;
+  color: #4C5C58;
+}
+
+.dh-hero-cinematic .dh-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: clamp(20px, 2.4vw, 26px);
+}
+.dh-hero-cinematic .dh-pill-cta-ghost {
+  background: rgba(255, 255, 255, .78);
+  backdrop-filter: blur(6px);
+}
+
+/* ── Meta line (place · consultant) ──────────────────────────────────── */
+.dh-hero-cinematic .dh-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin: 0;
+  font: 500 13px/1.4 var(--font-ui);
+  color: #4C5C58;
+}
+.dh-hero-cinematic .dh-hero-meta-place,
+.dh-hero-cinematic .dh-hero-meta-doc {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.dh-hero-cinematic .dh-hero-meta-place [data-react-icon] { color: var(--c-accent); }
+.dh-hero-cinematic[data-slide="ivf"] .dh-hero-meta-place [data-react-icon] { color: var(--c-accent-rose); }
+.dh-hero-cinematic .dh-hero-meta-doc { position: relative; padding-left: 21px; }
+.dh-hero-cinematic .dh-hero-meta-doc::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 14px;
+  background: rgba(30, 50, 52, .22);
+}
+.dh-hero-cinematic .dh-hero-meta-doc #heroDoctorName { font-weight: 600; color: var(--c-text); }
+.dh-hero-cinematic .dh-hero-meta-doc #heroDoctorSpecialty::before { content: "· "; }
+
+/* ── Slide controls, bottom left ─────────────────────────────────────── */
+body.home-page .dh-hero-cinematic .dh-hero-controls,
+.dh-hero-cinematic .dh-hero-controls {
+  position: absolute;
+  left: 0;
+  bottom: clamp(30px, 4vw, 46px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+.dh-hero-cinematic .dh-slide-count {
+  font: 500 12px/1 var(--font-ui);
+  letter-spacing: .1em;
+  color: #4C5C58;
+}
+.dh-hero-cinematic .dh-slide-count #heroSlideNumber { color: var(--c-text); font-weight: 700; }
+body.home-page .dh-hero-cinematic .dh-arrow,
+.dh-hero-cinematic .dh-arrow {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(30, 50, 52, .22);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .72);
+  color: var(--c-text);
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.dh-hero-cinematic .dh-arrow:hover { background: #fff; transform: translateY(-2px); }
+body.home-page .dh-hero-cinematic .dh-arrow-next,
+.dh-hero-cinematic .dh-arrow-next {
+  border-color: transparent;
+  background: var(--c-accent);
+  color: #fff;
+}
+body.home-page .dh-hero-cinematic[data-slide="ivf"] .dh-arrow-next,
+.dh-hero-cinematic[data-slide="ivf"] .dh-arrow-next { background: var(--c-accent-rose); }
+body.home-page .dh-hero-cinematic .dh-arrow-next:hover { filter: brightness(1.08); }
+
+/* Primary CTA follows the active speciality, like the accent line. */
+body.home-page .dh-hero-cinematic[data-slide="ivf"] .dh-pill-cta:not(.dh-pill-cta-ghost) {
+  background: var(--c-accent-rose);
+  border-color: var(--c-accent-rose);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 950px) {
+  body.home-page .dh-hero-cinematic,
+  .dh-hero-cinematic { min-height: min(520px, calc(100svh - 88px)); }
+  .dh-hero-cinematic .dh-hero-scrim {
+    background:
+      linear-gradient(180deg,
+        rgb(var(--hero-tint) / .96) 0%,
+        rgb(var(--hero-tint) / .93) 46%,
+        rgb(var(--hero-tint) / .72) 72%,
+        rgb(var(--hero-tint) / .46) 100%);
+  }
+}
+@media (max-width: 700px) {
+  body.home-page .dh-hero-cinematic,
+  .dh-hero-cinematic { min-height: auto; }
+  body.home-page .dh-hero-cinematic .dh-hero-content,
+  .dh-hero-cinematic .dh-hero-content {
+    max-width: none;
+    padding: 30px 0 84px;
+  }
+  .dh-hero-cinematic .dh-hero-pill { margin-bottom: 16px; }
+  body.home-page .dh-hero-cinematic h1,
+  .dh-hero-cinematic h1 { max-width: none; font-size: clamp(30px, 8.2vw, 38px); margin-bottom: 14px; }
+  body.home-page .dh-hero-cinematic .dh-hero-desc,
+  .dh-hero-cinematic .dh-hero-desc { max-width: none; margin-bottom: 20px; font-size: 14.5px; line-height: 1.6; }
+
+  /* Both CTAs share one row. Tight padding and a 6px gap buy enough width
+     to keep the labels at 12.5px rather than premium.css's 11px floor. */
+  body.home-page .dh-hero-cinematic .dh-hero-actions,
+  .dh-hero-cinematic .dh-hero-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  body.home-page .dh-hero-cinematic .dh-hero-actions .dh-pill-cta,
+  .dh-hero-cinematic .dh-hero-actions .dh-pill-cta {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .dh-hero-cinematic .dh-hero-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12.5px;
+  }
+  .dh-hero-cinematic .dh-hero-meta-doc { padding-left: 0; }
+  .dh-hero-cinematic .dh-hero-meta-doc::before { display: none; }
+
+  body.home-page .dh-hero-cinematic .dh-hero-controls,
+  .dh-hero-cinematic .dh-hero-controls { bottom: 24px; gap: 11px; }
+  body.home-page .dh-hero-cinematic .dh-arrow,
+  .dh-hero-cinematic .dh-arrow { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dh-hero-cinematic .dh-arrow:hover { transform: none; }
+}
+
+/* The dropdown wrappers carried a hardcoded height: 78px from the old
+   layout, which set the floor for the whole bar. Stretching them instead
+   keeps the mega-menus anchored to the bottom edge of the header without
+   letting them dictate its height. */
+header .links .nav-dropdown {
+  height: auto;
+  align-self: stretch;
+}
+header .links { align-items: stretch; }
+header .links > a,
+header .links .dropdown-toggle { display: inline-flex; align-items: center; }
+
+@media (max-width: 700px) {
+  header .links .nav-dropdown { align-self: auto; }
+  header .links { align-items: flex-start; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Service strips — continuous marquee
+   The track keeps its scroll-linked transform (set from JS), while this
+   inner wrapper runs the always-on marquee. Two separate elements means
+   the two motions compose instead of overwriting one another's transform.
+   Four identical groups and a -25% travel give a seamless loop.
+   ═══════════════════════════════════════════════════════════════════════ */
+.dh-service-strip-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: dh-strip-marquee 42s linear infinite;
+}
+/* The ivf strip already scrolls against the ortho one; the marquee runs
+   the opposite way too, so the two directions stay mirrored. */
+.dh-service-strip-ivf .dh-service-strip-marquee { animation-direction: reverse; }
+
+@keyframes dh-strip-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-25%, 0, 0); }
+}
+
+/* Pause while the pointer is over a strip, so the links stay readable. */
+.dh-service-strip:hover .dh-service-strip-marquee { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dh-service-strip-marquee { animation: none; }
+}
+
+/* ── Phone header: capsule only, no wordmark ─────────────────────────── */
+@media (max-width: 700px) {
+  body:not(.home-page) header .brand-identity > strong,
+  body.home-page header .brand-identity > strong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  body:not(.home-page) header .brand-identity > .brand-rule,
+  body.home-page header .brand-identity > .brand-rule,
+  body:not(.home-page) header .brand-identity > .brand-descriptor,
+  body.home-page header .brand-identity > .brand-descriptor { display: none; }
+  header .brand-identity { gap: 0; }
+}
+
+/* Below 360px the two hero CTAs share a row that is too narrow for
+   "Book an appointment" plus its arrow, and the label was being clipped.
+   The arrows are decorative, so they come off rather than shrinking the
+   type any further. */
+@media (max-width: 359px) {
+  /* htmlToReact swaps [data-react-icon] spans for <svg class="site-icon">,
+     so the attribute is gone by the time CSS runs — target the class. */
+  .dh-hero-cinematic .dh-hero-actions .dh-pill-cta .site-icon,
+  .dh-hero-cinematic .dh-hero-actions .dh-pill-cta svg { display: none; }
+  .dh-hero-cinematic .dh-hero-actions .dh-pill-cta { gap: 0; padding-inline: 7px; font-size: 12px; }
+}
+
+/* Tablet band. premium.css shrinks the hero CTAs to 12px from 760px down,
+   which is meant for phones — between 701px and 760px the row is still
+   ~700px wide, so the labels were tiny with room to spare. */
+@media (min-width: 701px) and (max-width: 760px) {
+  body.home-page .dh-hero-cinematic .dh-hero-actions .dh-pill-cta,
+  .dh-hero-cinematic .dh-hero-actions .dh-pill-cta {
+    flex: 0 0 auto;
+    padding: 13px 22px;
+    gap: 8px;
+    font-size: 14px;
+  }
+}

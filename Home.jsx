@@ -11,33 +11,41 @@ function homeMarkup({ header, footer }) {
   ];
   const serviceStrip = (type, title, items) => `<div class="dh-service-strip dh-service-strip-${type}" role="group" aria-label="${title}">
     <div class="dh-service-strip-viewport"><div class="dh-service-strip-track" data-scroll-strip="${type}">
-      ${[0, 1, 2].map(() => `<div class="dh-service-strip-group" aria-hidden="true">${items.map((item) => `<span>${item}<i aria-hidden="true"></i></span>`).join("")}</div>`).join("")}
+      <div class="dh-service-strip-marquee">
+        ${[0, 1, 2, 3].map(() => `<div class="dh-service-strip-group" aria-hidden="true">${items.map((item) => `<span>${item}<i aria-hidden="true"></i></span>`).join("")}</div>`).join("")}
+      </div>
     </div></div>
     <ul class="dh-service-strip-sr-only">${items.map((item) => `<li>${item}</li>`).join("")}</ul>
   </div>`;
   return `${header()}<main>
 
-    <section class="dh-hero reveal">
-      <div class="dh-hero-content">
-        <div class="dh-hero-pill" id="heroPill"><span class="dh-hero-pill-icon"><img id="heroTagLogo" src="/joint-replacement-logo.png" alt="" width="250" height="242" loading="lazy" decoding="async"></span><span id="heroTag">ORTHOPEDIC CARE</span><span class="dh-hero-pill-sep"></span><span id="heroLocation">JANAKPURI &middot; RAJOURI&nbsp;GARDEN</span></div>
-        <p class="dh-hero-doctorline"><span id="heroDoctorName">Dr. Parvinder Singh Arora</span><span id="heroDoctorSpecialty">Orthopaedics</span></p>
-        <h1 id="heroTitle">Thoughtful care.<br>A stronger next step.</h1>
-        <p class="dh-hero-desc" id="heroText">Orthopedic consultations for joint, bone and mobility concerns, with care guided by Dr. Parvinder Singh Arora.</p>
-        <div class="dh-hero-actions">
-          <a class="dh-pill-cta" id="heroCta" href="/appointment/"><span id="heroCtaLabel">Book an appointment</span><span data-react-icon="arrow-right"></span></a>
-          <a class="dh-pill-cta dh-pill-cta-ghost" href="/treatments/">Explore treatments <span data-react-icon="arrow-right"></span></a>
+    <section class="dh-hero dh-hero-cinematic reveal" data-slide="orthopedics">
+      <div class="dh-hero-bg" aria-hidden="true">
+        <video id="heroVideo" class="dh-hero-media" muted playsinline preload="none" poster="/ortho-hero-frame0.webp" tabindex="-1">
+          <source id="heroVideoSourceMobile" src="/ortho-hero-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
+          <source id="heroVideoSource" src="/ortho-hero.mp4" type="video/mp4">
+        </video>
+        <span class="dh-hero-scrim"></span>
+      </div>
+      <div class="dh-hero-inner">
+        <div class="dh-hero-content">
+          <div class="dh-hero-pill" id="heroPill"><span class="dh-hero-pill-icon"><img id="heroTagLogo" src="/joint-replacement-logo.png" alt="" width="250" height="242" loading="lazy" decoding="async"></span><span id="heroTag">ORTHOPEDIC CARE</span></div>
+          <h1 id="heroTitle"><span class="dh-hero-title-lead" id="heroTitleLead">Thoughtful care.</span><span class="dh-hero-title-accent" id="heroTitleAccent">A stronger next step.</span></h1>
+          <p class="dh-hero-desc" id="heroText">Orthopedic consultations for joint, bone and mobility concerns, with care guided by Dr. Parvinder Singh Arora.</p>
+          <div class="dh-hero-actions">
+            <a class="dh-pill-cta" id="heroCta" href="/appointment/"><span id="heroCtaLabel">Book an appointment</span><span data-react-icon="arrow-right"></span></a>
+            <a class="dh-pill-cta dh-pill-cta-ghost" href="/treatments/">Explore treatments <span data-react-icon="arrow-right"></span></a>
+          </div>
+          <p class="dh-hero-meta">
+            <span class="dh-hero-meta-place"><span data-react-icon="pin"></span><span id="heroLocation">Janakpuri &middot; Rajouri&nbsp;Garden</span></span>
+            <span class="dh-hero-meta-doc"><span id="heroDoctorName">Dr. Parvinder Singh Arora</span><span id="heroDoctorSpecialty">Orthopaedics</span></span>
+          </p>
         </div>
-        <div class="dh-hero-proof"><span>Experienced specialists</span><span>Personalised consultations</span><span>Two care teams</span></div>
         <div class="dh-hero-controls" aria-label="Homepage feature slides">
           <span class="dh-slide-count"><span id="heroSlideNumber">01</span> / 02</span>
           <button class="dh-arrow" id="prev" type="button" aria-label="Previous feature"><span data-react-icon="chevron-left"></span></button>
-          <button class="dh-arrow" id="next" type="button" aria-label="Next feature"><span data-react-icon="chevron-right"></span></button>
+          <button class="dh-arrow dh-arrow-next" id="next" type="button" aria-label="Next feature"><span data-react-icon="chevron-right"></span></button>
         </div>
-      </div>
-      <div class="dh-hero-media-wrap">
-        <video id="heroVideo" class="dh-hero-media" muted loop playsinline preload="none" poster="/orthopedic-hero-banner.webp" aria-hidden="true" tabindex="-1">
-          <source id="heroVideoSource" src="/ortho.mp4" type="video/mp4">
-        </video>
       </div>
     </section>
 
@@ -117,7 +125,7 @@ function homeMarkup({ header, footer }) {
           </div>
         </article>
         <article class="dh-specialty-card dh-specialty-card-rose reveal">
-          <div class="dh-specialty-card-head"><img src="/little-steps-ivf-logo.png" alt="" width="337" height="303" loading="lazy" decoding="async"><span>IVF &amp; WOMEN'S HEALTH</span></div>
+          <div class="dh-specialty-card-head"><img src="/LittleSteps%20IVF%20Logo.png" alt="" width="2048" height="768" loading="lazy" decoding="async"><span>IVF &amp; WOMEN'S HEALTH</span></div>
           <img class="dh-specialty-card-img" src="/service-ivf.jpg" alt="Newborn baby held gently in a parent's hands" loading="lazy" width="935" height="1400">
           <div class="dh-specialty-card-body">
             <h3>IVF &amp; Women's Health</h3>
@@ -132,7 +140,6 @@ function homeMarkup({ header, footer }) {
       </div>
     </div></section>
 
-
     <section class="dh-treatments reveal" id="treatments"><div class="wrap">
       <div class="dh-section-head"><div><span class="eyebrow">TREATMENTS &amp; SERVICES</span><h2>Advanced care for better living.</h2><p>Explore the services offered by our orthopaedic and IVF &amp; gynaecology teams.</p></div>
       <div class="dh-treatment-filters" role="group" aria-label="Filter treatments"><button class="is-active" type="button" data-treatment-filter="all" aria-pressed="true">All</button><button type="button" data-treatment-filter="ortho" aria-pressed="false">Orthopaedics</button><button type="button" data-treatment-filter="ivf" aria-pressed="false">IVF</button></div></div>
@@ -140,10 +147,9 @@ function homeMarkup({ header, footer }) {
         <a data-treatment-card data-treatment-category="ortho" href="/treatments/orthopaedics/knee-replacement/janakpuri/" class="reveal"><img src="https://img.magnific.com/premium-photo/knee-osteoarthritis-doctor-showing-model-knee-joint-orthopedic_622428-10536.jpg?semt=ais_hybrid&w=740&q=80" alt="Orthopaedic clinician assessing a patient's knee" loading="lazy"><span><small>ORTHOPAEDICS</small><b>Joint replacement</b><span>Knee and hip replacement consultations, assessment and care planning.</span><em>Learn more <i data-react-icon="arrow-right"></i></em></span></a>
         <a data-treatment-card data-treatment-category="ivf" href="/treatments/ivf/ivf-treatment/janakpuri/" class="reveal"><img src="https://dralaindaher.com/wp-content/uploads/2026/03/4.jpg" alt="Fertility specialist at GAD Clinics" loading="lazy"><span><small>FERTILITY</small><b>IVF &amp; ICSI protocol</b><span>Consultation and guidance through available fertility care options.</span><em>Learn more <i data-react-icon="arrow-right"></i></em></span></a>
         <a data-treatment-card data-treatment-category="ivf" href="/treatments/ivf/infertility-care/janakpuri/" class="reveal"><img src="https://media.istockphoto.com/id/1337466751/photo/doctor-hands-shows-the-embryo-of-a-child.jpg?s=612x612&w=0&k=20&c=6MhNLN538MSSVGTg9nsqXOdLoVBziCEwFaRNHvB1Jp8=" alt="Fertility consultation at GAD Clinics" loading="lazy"><span><small>REPRODUCTIVE HEALTH</small><b>Infertility care</b><span>Evaluation and a discussion of possible next steps with a specialist.</span><em>Learn more <i data-react-icon="arrow-right"></i></em></span></a>
-        <a data-treatment-card data-treatment-category="ivf" href="/treatments/ivf/pregnancy-care/janakpuri/" class="reveal"><img src="https://gruhahealthcare.com/wp-content/uploads/2024/01/pregnancy-care-1024x536.jpeg" alt="Pregnancy care at GAD Clinics" loading="lazy"><span><small>GYNAECOLOGY</small><b>Pregnancy care</b><span>Gynaecology consultations and care through pregnancy.</span><em>Learn more <i data-react-icon="arrow-right"></i></em></span></a>
+        <a data-treatment-card data-treatment-category="ivf" href="/treatments/ivf/pregnancy-care/janakpuri/" class="reveal"><img src="/pregnancy-care.webp" alt="Pregnancy care at GAD Clinics" width="1200" height="750" loading="lazy" decoding="async"><span><small>GYNAECOLOGY</small><b>Pregnancy care</b><span>Gynaecology consultations and care through pregnancy.</span><em>Learn more <i data-react-icon="arrow-right"></i></em></span></a>
       </div>
     </div></section>
-
 
     <section class="dh-about reveal" id="about"><div class="wrap dh-about-grid">
       <div class="dh-about-visual"><img src="/dr.jpeg" alt="Dr. Parvinder Singh Arora and Dr. Simrandeep Kaur at GAD Clinics" loading="lazy" width="1280" height="956"></div>

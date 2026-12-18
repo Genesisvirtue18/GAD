@@ -68,7 +68,10 @@ const entryPages = [
     path: '',
     title: 'Orthopaedic & IVF Clinic in Janakpuri | GAD Clinics',
     description: 'Orthopaedic, joint replacement, IVF, fertility and gynaecology consultations at GAD Advanced Clinics, Janakpuri and Rajouri Garden, West Delhi.',
-    preload: ['/orthopedic-hero-banner.webp'],
+    /* Frame 0 of ortho-hero.mp4, used as the hero video's poster. The hero
+       is client-rendered, so without this the poster — the page's LCP
+       element — isn't discovered until the bundle has parsed. */
+    preload: ['/ortho-hero-frame0.webp'],
     schema: {
       "@context": "https://schema.org",
       "@graph": Object.values(clinics).map(clinicNode)

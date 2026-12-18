@@ -16,7 +16,7 @@ These are illustrative stock images, not GAD staff or patients. The listed Unspl
 - `public/about-clinic.png` — clinic-provided image used in the About section.
 - `public/orthopedic-hero.png` and `public/ivf-hero.png` — clinic-provided specialty imagery used in specialty discovery and gallery sections.
 - `public/doctor1.png` and `public/dr-simrandeep-kaur.png` — doctor portraits used on the matching clinic profiles.
-- `public/joint-replacement-logo.png` and `public/little-steps-ivf-logo.png` — original specialty brand marks retained in the header and footer.
+- `public/joint-replacement-logo.png` and `public/LittleSteps IVF Logo.png` — specialty brand marks retained in the header and footer.
 - `public/ortho.mp4` — clinic-supplied video for the orthopaedic homepage hero slide.
 
 ## Additional homepage hero photos
