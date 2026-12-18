@@ -35,7 +35,7 @@ export const absoluteUrl = (path = "/") =>
 export const SOCIAL = {
   siteName: "GAD Advanced Ortho Gynae & Infertility Clinics",
   locale: "en_IN",
-  image: "/og-image.jpg",
+  image: "/og.jpeg",
   imageWidth: 1200,
   imageHeight: 630,
   imageAlt: "GAD Advanced Clinics — orthopaedic, IVF and gynaecology care in West Delhi",
