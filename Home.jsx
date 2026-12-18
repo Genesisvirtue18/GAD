@@ -82,7 +82,7 @@ function homeMarkup({ header, footer }) {
 
 
     <section class="dh-doctors reveal" id="doctors"><div class="wrap">
-      <div class="dh-section-head dh-doctors-head"><div><span class="eyebrow">SENIOR LEADERSHIP</span><h2>Meet our expert team</h2><p>Dedicated specialists bringing years of clinical experience to Janakpuri and Dwarka.</p></div><a class="dh-link" href="/doctors/">Meet the full team <span data-react-icon="arrow-right"></span></a></div>
+      <div class="dh-section-head dh-doctors-head"><div><span class="eyebrow">OUR DOCTORS</span><h2>Meet our expert specialists</h2><p>Dedicated specialists bringing years of clinical experience to Janakpuri and Rajouri Garden.</p></div><a class="dh-link" href="/doctors/">Meet the full team <span data-react-icon="arrow-right"></span></a></div>
       <div class="dh-doctor-grid">
         <article class="dh-doctor-card reveal">
           <img class="dh-doctor-portrait" src="/doctor1.webp" alt="Dr. Parvinder Singh Arora" loading="lazy" width="862" height="1006">
@@ -119,8 +119,8 @@ function homeMarkup({ header, footer }) {
             <p>Led by Dr. Parvinder Singh Arora. Focused on joint care, mobility and orthopaedic treatment planning.</p>
             <ul><li>Joint Replacement</li><li>Sports Injury Treatment</li><li>Spine Care &amp; More</li></ul>
             <div class="dh-specialty-card-actions">
-              <a class="dh-pill-cta" href="/specialities/orthopedics/">Explore orthopaedic care <span data-react-icon="arrow-right"></span></a>
-              <a class="dh-link" href="/doctors/dr-parvinder-singh-arora/">View Dr. Parvinder's profile</a>
+              <a class="dh-pill-cta" href="/specialities/orthopedics/"><span class="cta-wide">Explore orthopaedic care</span><span class="cta-narrow">Orthopaedic care</span> <span data-react-icon="arrow-right"></span></a>
+              <a class="dh-link" href="/doctors/dr-parvinder-singh-arora/"><span class="cta-wide">View Dr. Parvinder's profile</span><span class="cta-narrow">View profile</span></a>
             </div>
           </div>
         </article>
@@ -132,8 +132,8 @@ function homeMarkup({ header, footer }) {
             <p>Led by Dr. Simrandeep Kaur. Fertility assessment, IVF consultations and women's health care.</p>
             <ul><li>IVF &amp; Fertility Care</li><li>Gynaecological Care</li><li>Pregnancy Care &amp; More</li></ul>
             <div class="dh-specialty-card-actions">
-              <a class="dh-pill-cta dh-pill-cta-rose" href="/specialities/ivf-gynaecology/">Explore IVF and gynaecology <span data-react-icon="arrow-right"></span></a>
-              <a class="dh-link" href="/doctors/dr-simrandeep-kaur/">View Dr. Simrandeep's profile</a>
+              <a class="dh-pill-cta dh-pill-cta-rose" href="/specialities/ivf-gynaecology/"><span class="cta-wide">Explore IVF and gynaecology</span><span class="cta-narrow">IVF &amp; gynaecology</span> <span data-react-icon="arrow-right"></span></a>
+              <a class="dh-link" href="/doctors/dr-simrandeep-kaur/"><span class="cta-wide">View Dr. Simrandeep's profile</span><span class="cta-narrow">View profile</span></a>
             </div>
           </div>
         </article>

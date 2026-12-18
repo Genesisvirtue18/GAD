@@ -42,6 +42,7 @@ import "./brand-logos.css";
 import "./a11y-contrast.css";
 import "./hero-cinematic.css";
 import "./doctor-hero.css";
+import "./ui-polish.css";
 import Home from "./Home.jsx";
 import { treatmentContent } from "./treatment-content.js";
 import { locationPage, locationsHubPage } from "./location-pages.js";

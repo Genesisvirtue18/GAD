@@ -1,0 +1,116 @@
+/* ──────────────────────────────────────────────────────────────────────
+   UI POLISH — nav toggle, proof band, section headings, phone CTAs
+   Loaded after premium.css so these win without !important.
+   ────────────────────────────────────────────────────────────────────── */
+
+/* ── Hamburger: icon only ─────────────────────────────────────────────
+   premium.css gave it a white card (border + background + shadow) that
+   read as a button floating on the bar. */
+body:not(.home-page) header .mobile-toggle,
+body.home-page header .mobile-toggle {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  color: var(--c-text);
+}
+
+/* ── Proof band: bare icons ───────────────────────────────────────────
+   The tinted rounded tiles boxed every icon in; the glyphs carry the
+   meaning on their own and sit better slightly larger and untiled. */
+.dh-proof-icon,
+body.home-page .dh-proof-icon {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  background: none;
+  border-radius: 0;
+  font-size: 26px;
+}
+/* A fixed glyph box keeps the four labels on one baseline; without the
+   tiles the icons were each sizing themselves and sat a couple of pixels
+   apart. */
+.dh-proof-icon .site-icon,
+.dh-proof-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.dh-proof-grid > div,
+body.home-page .dh-proof-grid > div {
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 700px) {
+  /* Two columns stay, but the labels get the width the tiles were using
+     and align to the icon's first line rather than floating centred. */
+  body.home-page .dh-proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 14px;
+  }
+  body.home-page .dh-proof-grid > div { align-items: flex-start; gap: 10px; }
+  body.home-page .dh-proof-icon { flex: 0 0 24px; width: 24px; height: 24px; margin-top: 0; }
+  body.home-page .dh-proof-icon .site-icon,
+  body.home-page .dh-proof-icon svg { width: 22px; height: 22px; }
+  body.home-page .dh-proof-grid b { font-size: 13px; line-height: 1.3; }
+}
+
+/* ── Section headings: room between the eyebrow and the title ─────────
+   The eyebrow sat almost on top of the heading everywhere on the site. */
+.eyebrow + h1,
+.eyebrow + h2,
+.eyebrow + h3 {
+  margin-top: 14px;
+}
+
+/* ── Phone CTAs: compact capsules ─────────────────────────────────────
+   The full-width slabs on the specialty cards were heavier than the card
+   content they sat under. */
+.cta-narrow { display: none; }
+
+@media (max-width: 700px) {
+  .cta-wide { display: none; }
+  .cta-narrow { display: inline; }
+
+  .dh-specialty-card-actions {
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .dh-specialty-card-actions .dh-pill-cta {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 9px 16px;
+    font-size: 12.5px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .dh-specialty-card-actions .dh-pill-cta .site-icon,
+  .dh-specialty-card-actions .dh-pill-cta svg { width: 14px; height: 14px; }
+  .dh-specialty-card-actions .dh-link {
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+}
+
+/* ── Booking form: keep the fields off the panel's right edge ──────────
+   The "Preferred doctor" select ended exactly on the panel boundary, so it
+   read as jammed into the corner while the copy opposite had a full gutter. */
+.dh-booking-panel .dh-booking-form {
+  padding-right: clamp(0px, 2.4vw, 36px);
+}
+
+/* ── Appointment page: stop the second select collapsing ───────────────
+   Its grid cell was sized by content (84px at 1024px, against 269px for the
+   specialty select beside it) because the items had no min-width: 0. */
+.appointment-page-form .form > *,
+.appointment-page-form .form label {
+  min-width: 0;
+}
+.appointment-page-form .form select,
+.appointment-page-form .form input,
+.appointment-page-form .form textarea {
+  width: 100%;
+  min-width: 0;
+}
